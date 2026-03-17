@@ -1,28 +1,18 @@
 import requests
-import sys
 import os
 import msvcrt
-from dotenv import load_dotenv
 from includes.filmauswahl import zeige_filmauswahl
 from includes.savedata import save_moviedata
-
-load_dotenv()
-API_KEY = os.getenv("API_KEY")
-
-headers = {
-    "accept": "application/json",
-    "Authorization": f"Bearer {API_KEY}"
-}
-
+from includes.config import get_tmdb_headers
 
 def suche_filme(titel):
     url = f"https://api.themoviedb.org/3/search/movie?include_adult=true&language=de-DE&page=1&query={titel}"
-    response = requests.get(url, headers=headers)
+    response = requests.get(url, headers=get_tmdb_headers())
     return response.json().get("results", [])
 
 def filminfos(movie_id):
     url = f"https://api.themoviedb.org/3/movie/{movie_id}?language=de-DE"
-    response = requests.get(url, headers=headers)
+    response = requests.get(url, headers=get_tmdb_headers())
     return response.json()
 
 def warte_auf_taste():

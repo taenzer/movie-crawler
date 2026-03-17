@@ -2,3 +2,4 @@ requests
 prompt_toolkit
 python-dotenv
 tabulate
+platformdirs

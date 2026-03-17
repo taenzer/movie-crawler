@@ -2,17 +2,9 @@ import os
 import re
 import json
 import requests
-from dotenv import load_dotenv
 from datetime import datetime
 from includes.datapreview import zeige_und_bestaetige
-
-load_dotenv()
-API_KEY = os.getenv("API_KEY")
-
-headers = {
-    "accept": "application/json",
-    "Authorization": f"Bearer {API_KEY}"
-}
+from includes.config import get_tmdb_headers, get_data_root_dir
 
 def sanitize_filename(name):
     # Entferne ungültige Zeichen für Windows-Dateinamen
@@ -40,7 +32,7 @@ def save_meta(data, filepath):
 
 def get_trailer_url(movie_id):
     url = f"https://api.themoviedb.org/3/movie/{movie_id}/videos?language=de-DE"
-    response = requests.get(url, headers=headers)
+    response = requests.get(url, headers=get_tmdb_headers())
     videos = response.json().get("results", [])
     
     # Filter & sort
@@ -59,7 +51,7 @@ def get_trailer_url(movie_id):
 
 def save_moviedata(movie):
     clean_title = sanitize_filename(movie.get('title', 'error'))
-    folder_path = os.path.join(f"{os.getcwd()}\data\\", clean_title)
+    folder_path = os.path.join(get_data_root_dir(), clean_title)
     os.makedirs(folder_path, exist_ok=True)
 
     relevant_data = {
